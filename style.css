@@ -1,0 +1,667 @@
+/* =========================================================
+   Kidcolors — Cute Aesthetic Coloring Adventures
+   Modern Shared Stylesheet
+   ========================================================= */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100%;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: #fcf5ee;
+    color: #5d4a4a;
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Hide scrollbars cleanly while keeping smooth scrolling */
+.no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.font-display {
+    font-family: 'Fredoka One', cursive;
+    letter-spacing: 0.3px;
+}
+
+/* Glassmorphism Sticky Header */
+.glass-header {
+    background: rgba(252, 245, 238, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid #f0e4e4;
+}
+
+/* =========================================================
+   Kidcolors — Cute Branded Preloader / Loading Screen
+   ========================================================= */
+#site-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: linear-gradient(145deg, #fcf5ee 0%, #fff5f5 55%, #f6ebe3 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+}
+#site-preloader.preloader-hide {
+    opacity: 0;
+    transform: scale(1.04);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@keyframes preloaderLogoBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.06); }
+}
+.preloader-logo-wrap {
+    width: 96px;
+    height: 96px;
+    border-radius: 28px;
+    background: #ffffff;
+    border: 3px solid #f0e4e4;
+    box-shadow: 0 18px 40px rgba(166, 134, 134, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    animation: preloaderLogoBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes crayonJump {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-12px) scaleY(1.08); }
+}
+.preloader-dots {
+    display: flex;
+    align-items: flex-end;
+    gap: 9px;
+    height: 28px;
+}
+.preloader-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 99px;
+    animation: crayonJump 0.85s ease-in-out infinite;
+}
+.preloader-bar {
+    width: 190px;
+    height: 7px;
+    border-radius: 99px;
+    background: #f0e4e4;
+    overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(93, 74, 74, 0.08);
+}
+@keyframes preloaderFill {
+    0% { width: 8%; }
+    55% { width: 72%; }
+    100% { width: 100%; }
+}
+.preloader-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #a68686, #d9a7a0, #7ec8e3, #a68686);
+    background-size: 200% 100%;
+    animation: preloaderFill 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+               barShimmer 1.6s linear infinite;
+}
+
+/* =========================================================
+   Clean Scroll Reveal (NO tilting / wobbling white boxes!)
+   ========================================================= */
+.reveal,
+.reveal-3d {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+}
+.reveal.visible,
+.reveal-3d.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Gentle vertical card entrance for shop grid (no wobble) */
+@keyframes cardFadeUp {
+    0% { opacity: 0; transform: translateY(18px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.card-enter-3d {
+    animation: cardFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Stage containers stay flat & steady */
+.stage-3d {
+    perspective: none;
+}
+.layer-3d {
+    position: relative;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.tilt-glare {
+    display: none !important;
+}
+
+/* Hero Floating 3D Badges & Sticker */
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) translateZ(32px) rotateY(-4deg); }
+    50% { transform: translateY(-11px) translateZ(44px) rotateY(4deg); }
+}
+@keyframes floatAlt {
+    0%, 100% { transform: translateY(0px) translateZ(28px) rotate(-2deg) rotateX(3deg); }
+    50% { transform: translateY(-9px) translateZ(40px) rotate(2deg) rotateX(-3deg); }
+}
+.animate-float {
+    animation: floatSlow 4.2s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+.animate-float-alt {
+    animation: floatAlt 5s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+/* Continuous gentle 3D sway on Umar portrait & logo */
+@keyframes logoWiggle {
+    0%, 100% { transform: perspective(400px) rotateY(0deg) rotate(0deg); }
+    25% { transform: perspective(400px) rotateY(10deg) rotate(-3deg); }
+    75% { transform: perspective(400px) rotateY(-10deg) rotate(3deg); }
+}
+.logo-3d:hover {
+    animation: logoWiggle 0.9s ease-in-out;
+}
+
+/* Floating Ambient Pastel Sparkles / Orbs */
+@keyframes driftOrb {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    33% { transform: translate3d(18px, -22px, 0) scale(1.08); }
+    66% { transform: translate3d(-14px, 14px, 0) scale(0.94); }
+}
+.ambient-orb {
+    animation: driftOrb 9s ease-in-out infinite;
+    will-change: transform;
+}
+.ambient-orb-slow {
+    animation: driftOrb 13s ease-in-out infinite reverse;
+    will-change: transform;
+}
+
+@keyframes floatSparkle {
+    0%, 100% { transform: translateY(0) scale(0.85) rotate(0deg); opacity: 0.45; }
+    50% { transform: translateY(-18px) scale(1.2) rotate(180deg); opacity: 0.95; }
+}
+.hero-sparkle {
+    position: absolute;
+    pointer-events: none;
+    animation: floatSparkle 4.8s ease-in-out infinite;
+    z-index: 1;
+}
+
+/* Animated Shimmer Gradient Text for Hero Title */
+@keyframes shimmerText {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.text-shimmer {
+    background: linear-gradient(110deg, #a68686 0%, #c99b9b 30%, #8d6e6e 55%, #d6aba2 80%, #a68686 100%);
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerText 6s ease-in-out infinite;
+}
+
+/* Glossy 3D CTA Button Sweep */
+.btn-3d {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.25s ease,
+                background-color 0.25s ease;
+}
+.btn-3d::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+    transform: skewX(-22deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+}
+.btn-3d:hover::after {
+    left: 145%;
+}
+.btn-3d:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 14px 26px rgba(166, 134, 134, 0.32);
+}
+.btn-3d:active {
+    transform: translateY(1px) scale(0.97);
+}
+
+/* Gentle continuous sheen on Flagship badge */
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 4px 14px rgba(166, 134, 134, 0.3); transform: scale(1); }
+    50% { box-shadow: 0 6px 22px rgba(166, 134, 134, 0.55); transform: scale(1.04); }
+}
+.badge-glow {
+    animation: pulseGlow 2.8s ease-in-out infinite;
+}
+
+/* Announcement bar soft shimmer */
+@keyframes barShimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+.announcement-bar {
+    background: linear-gradient(90deg, #a68686 0%, #b59494 35%, #997777 65%, #a68686 100%);
+    background-size: 200% 100%;
+    animation: barShimmer 7s linear infinite;
+}
+
+/* Hero initial staggered entrance */
+@keyframes heroRise {
+    0% { opacity: 0; transform: perspective(900px) translateY(26px) rotateX(12deg); }
+    100% { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg); }
+}
+.hero-enter {
+    animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* 3D Checkmark spin on Order Confirmed */
+@keyframes checkSpin3D {
+    0% { transform: perspective(500px) rotateY(180deg) scale(0.3); opacity: 0; }
+    65% { transform: perspective(500px) rotateY(-15deg) scale(1.1); opacity: 1; }
+    100% { transform: perspective(500px) rotateY(0deg) scale(1); opacity: 1; }
+}
+.check-3d {
+    animation: checkSpin3D 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Cart Badge 3D Flip Pop */
+@keyframes badgePop {
+    0% { transform: scale(1) rotateY(0deg); }
+    50% { transform: scale(1.45) rotateY(180deg); }
+    100% { transform: scale(1) rotateY(360deg); }
+}
+.badge-pop {
+    animation: badgePop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Product Card Clean Hover (NO wobble/tilt on white boxes!) */
+.product-card {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.product-card:hover {
+    box-shadow: 0 18px 36px rgba(166, 134, 134, 0.18);
+    border-color: #a68686;
+}
+.product-card:hover .card-main-img {
+    transform: scale(1.05);
+}
+
+/* Respect accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+    .animate-float, .animate-float-alt, .ambient-orb, .ambient-orb-slow,
+    .hero-sparkle, .text-shimmer, .badge-glow, .announcement-bar,
+    .hero-enter, .card-enter-3d {
+        animation: none !important;
+    }
+    .reveal, .reveal-3d {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* FAQ Accordion */
+.faq-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, opacity 0.3s ease;
+    opacity: 0;
+}
+.faq-item.open .faq-content {
+    max-height: 260px;
+    opacity: 1;
+}
+.faq-item.open .faq-plus {
+    transform: rotate(45deg);
+}
+
+/* Slide-Over Cart Drawer */
+#cart-drawer {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bouncy Modal / Popup */
+@keyframes popupBounce {
+    0% { transform: scale(0.45); opacity: 0; }
+    70% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+.animate-bounce-in {
+    animation: popupBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Active Payment Option */
+.payment-active {
+    background: #fff5f5 !important;
+    border-color: #a68686 !important;
+    box-shadow: 0 0 0 3px rgba(166, 134, 134, 0.2);
+}
+
+/* Confetti Sparkles */
+@keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(150px) rotate(360deg); opacity: 0; }
+}
+.sparkle {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    animation: confettiFall 1.8s ease-out infinite;
+}
+
+/* Umar Photo Framing — keeps head & shirt nicely framed */
+.umar-portrait {
+    object-fit: cover;
+    object-position: center 22%;
+}
+
+/* Smooth Fly-to-Bag Cloning Element */
+.fly-to-bag-img {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 12px 28px rgba(166, 134, 134, 0.35);
+    border: 2px solid #ffffff;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+}
+
+/* Bag Icon Landing Bounce */
+@keyframes bagBounce {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.22) rotate(-6deg); }
+    65% { transform: scale(0.95) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+.bag-bounce {
+    animation: bagBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep hero loop video clean (crop baked-in side bars gently) */
+.hero-loop-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.36);
+}
+
+/* Subtle Custom Scrollbar (desktop page only) */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #fcf5ee;
+}
+::-webkit-scrollbar-thumb {
+    background: #d5bebe;
+    border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #a68686;
+}
+
+/* =========================================================
+   Kidcolors — 3D Expanding Circle Hamburger & Glass Popup Menu
+   ========================================================= */
+
+/* Keep page modals above header normally; raise header only when menu is open */
+body.menu-open .glass-header {
+    z-index: 110;
+}
+
+/* Subtle depth scale & blur behind the frosted popup */
+main,
+footer {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+body.menu-open main,
+body.menu-open footer {
+    transform: scale(0.97);
+    filter: blur(2px) saturate(0.92);
+}
+
+/* Prevent page scrolling while popup menu is open */
+body.menu-open {
+    overflow: hidden;
+}
+
+/* Circular black-bordered hamburger / close button with 3D flip morph */
+.hamburger-3d-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 2px solid #181818;
+    box-shadow: 0 4px 12px rgba(24, 24, 24, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 120;
+    transform-style: preserve-3d;
+    flex-shrink: 0;
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+}
+@media (min-width: 1024px) {
+    .hamburger-3d-btn {
+        display: none !important;
+    }
+}
+body.menu-open .hamburger-3d-btn {
+    transform: rotateY(180deg) rotateZ(180deg);
+    background: #fcf5ee;
+}
+.burger-lines {
+    position: relative;
+    width: 17px;
+    height: 13px;
+}
+.burger-lines span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2.2px;
+    border-radius: 999px;
+    background: #181818;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+}
+.burger-lines span:nth-child(1) { top: 0; }
+.burger-lines span:nth-child(2) { top: 5.4px; }
+.burger-lines span:nth-child(3) { bottom: 0; }
+
+body.menu-open .burger-lines span:nth-child(1) {
+    transform: translateY(5.4px) rotate(45deg);
+}
+body.menu-open .burger-lines span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+body.menu-open .burger-lines span:nth-child(3) {
+    transform: translateY(-5.4px) rotate(-45deg);
+}
+
+/* Expanding circle ring & halo radiating from hamburger button */
+.circle-burst-ring {
+    position: fixed;
+    top: var(--burst-top, 52px);
+    left: var(--burst-left, calc(100vw - 38px));
+    width: 42px;
+    height: 42px;
+    margin-top: -21px;
+    margin-left: -21px;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 85;
+    opacity: 0;
+    transform: scale(0.4);
+}
+.circle-burst-halo {
+    border: 3px solid rgba(166, 134, 134, 0.65);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(166, 134, 134, 0.14) 70%, transparent 100%);
+    transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
+}
+.circle-burst-echo {
+    border: 2px dashed rgba(93, 74, 74, 0.38);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.08s, opacity 0.65s ease 0.08s;
+}
+body.menu-open .circle-burst-halo {
+    opacity: 1;
+    transform: scale(12);
+}
+body.menu-open .circle-burst-echo {
+    opacity: 0.85;
+    transform: scale(7.5);
+}
+
+/* Subtle translucent backdrop (tap anywhere closes) */
+.glass-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(93, 74, 74, 0.16);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.32s ease;
+}
+body.menu-open .glass-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Transparent Frosted-Glass Popup Menu */
+.glass-popup-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 96px 20px 28px;
+    pointer-events: none;
+    perspective: 1100px;
+}
+.glass-popup-card {
+    position: relative;
+    width: 100%;
+    max-width: 332px;
+    padding: 20px 18px 18px;
+    border-radius: 2rem;
+    background: rgba(252, 245, 238, 0.72);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border: 2px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+        0 20px 44px rgba(93, 74, 74, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    transform-origin: 88% 8%;
+    transform: translate3d(24px, -22px, -90px) rotateX(10deg) rotateY(-8deg) scale(0.86);
+    transition:
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease;
+}
+body.menu-open .glass-popup-layer {
+    pointer-events: auto;
+}
+body.menu-open .glass-popup-card {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale(1);
+}
+
+/* Soft cream pill buttons — completely static */
+.pill-nav-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+.pill-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 9999px;
+    background: #f7efe8;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    color: #5d4a4a;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    line-height: 1;
+    text-decoration: none;
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+}
+.pill-nav-btn:hover,
+.pill-nav-btn:focus,
+.pill-nav-btn:active {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+}
+.glass-pill {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1.5px solid rgba(232, 216, 216, 0.9);
+    color: #5d4a4a;
+    padding: 6px 13px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+}
+.glass-pill:hover,
+.glass-pill:focus,
+.glass-pill:active {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+}
