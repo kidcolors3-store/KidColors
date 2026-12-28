@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ibb.co https://images.unsplash.com; media-src 'self' blob:; connect-src 'self' https://api.emailjs.com https://api.imgbb.com https://script.google.com https://script.googleusercontent.com https://nominatim.openstreetmap.org; base-uri 'self'; form-action 'self' https://wa.me;">
+    <title>Kidcolors | Handmade Aesthetic Coloring Books</title>
+    <link rel="icon" type="image/png" href="images/favicon.png.png">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka One & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#9c7672',
+                        'brand-dark': '#815f5b',
+                        cream: '#faf4ed',
+                        'cream-alt': '#f5ece2',
+                        blush: '#f8efec',
+                        'blush-border': '#e7dcd5',
+                        ink: '#3f312e',
+                        muted: '#756561',
+                    },
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                        display: ['"Fredoka One"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== 0. BRANDED PRELOADER / LOADING ANIMATION ==================== -->
+    <div id="site-preloader" aria-label="Loading Kidcolors">
+        <div class="preloader-logo-wrap">
+            <img src="images/favicon.png.png" alt="Kidcolors Logo" class="w-full h-full object-contain">
+        </div>
+        <div class="text-center space-y-1">
+            <p class="font-display text-3xl text-brand leading-none">Kidcolors</p>
+            <p class="text-xs font-bold text-muted tracking-wide">Preparing colorful adventures...</p>
+        </div>
+        <div class="preloader-dots">
+            <span class="preloader-dot" style="background:#a68686; animation-delay:0s;"></span>
+            <span class="preloader-dot" style="background:#f2b5c4; animation-delay:0.14s;"></span>
+            <span class="preloader-dot" style="background:#7ec8e3; animation-delay:0.28s;"></span>
+            <span class="preloader-dot" style="background:#f7c873; animation-delay:0.42s;"></span>
+        </div>
+        <div class="preloader-bar">
+            <div class="preloader-bar-fill"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 1. TOP ANNOUNCEMENT BAR ==================== -->
+    <div class="announcement-bar text-white text-[11px] sm:text-sm font-semibold py-2 px-3 text-center tracking-wide leading-snug">
+        Free delivery across Pakistan on orders over <span class="font-bold">Rs. 2,500</span>
+    </div>
+
+    <!-- ==================== 2. STICKY GLASSMORPHISM HEADER ==================== -->
+    <header class="glass-header sticky top-0 z-40">
+        <div class="max-w-[360px] sm:max-w-2xl lg:max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+            <!-- Brand Logo (Original favicon.png.png) -->
+            <a href="#home" class="flex items-center gap-2 sm:gap-3 group shrink-0">
+                <div class="logo-3d w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white border border-blush-border shadow-sm flex items-center justify-center p-1 group-hover:scale-105 transition overflow-hidden">
+                    <img src="images/favicon.png.png" alt="Kidcolors Logo" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <span class="font-display text-lg sm:text-2xl text-brand block leading-none">Kidcolors</span>
+                    <span class="text-[11px] font-semibold text-muted hidden sm:block mt-0.5">Cute Aesthetic Coloring Adventures</span>
+                </div>
+            </a>
+
+            <!-- Center Navigation -->
+            <nav class="hidden lg:flex items-center gap-1 bg-white/80 border border-blush-border rounded-full px-2 py-1.5 shadow-sm">
+                <a href="#home" class="px-4 py-1.5 rounded-full text-sm font-bold text-ink hover:bg-blush hover:text-brand transition">Home</a>
+                <a href="#shop" class="px-4 py-1.5 rounded-full text-sm font-bold text-ink hover:bg-blush hover:text-brand transition">Shop</a>
+                <a href="#custom-book" class="px-4 py-1.5 rounded-full text-sm font-bold text-ink hover:bg-blush hover:text-brand transition">Custom Book</a>
+                <a href="#reviews" class="px-4 py-1.5 rounded-full text-sm font-bold text-ink hover:bg-blush hover:text-brand transition">Reviews</a>
+                <a href="#faq" class="px-4 py-1.5 rounded-full text-sm font-bold text-ink hover:bg-blush hover:text-brand transition">FAQ</a>
+                <a href="#contact" class="px-4 py-1.5 rounded-full text-sm font-bold text-ink hover:bg-blush hover:text-brand transition">Contact</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <button type="button" onclick="toggleSearch()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-blush-border text-ink hover:text-brand hover:border-brand flex items-center justify-center shadow-sm transition cursor-pointer" aria-label="Search">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+                    </svg>
+                </button>
+                <button type="button" id="header-bag-btn" onclick="openCart()" class="relative bg-brand hover:bg-brand-dark text-white font-bold text-xs sm:text-sm px-3 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-md shadow-brand/20 flex items-center gap-1.5 sm:gap-2 transition active:scale-95 cursor-pointer">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path d="M6 7h12l1 13H5L6 7z" stroke-linejoin="round"></path>
+                        <path d="M9 7a3 3 0 0 1 6 0" stroke-linecap="round"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Bag</span>
+                    <span id="cart-badge" class="bg-white text-brand text-[10px] sm:text-[11px] font-bold min-w-[18px] sm:min-w-[20px] h-[18px] sm:h-5 px-1 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button type="button" id="hamburger-3d-btn" onclick="toggleMobileNav()" class="hamburger-3d-btn lg:hidden" aria-label="Toggle Navigation Menu" aria-expanded="false">
+                    <div class="burger-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Expandable Live Search Bar -->
+        <div id="search-panel" class="hidden border-t border-blush-border bg-white/95 px-4 py-3">
+            <div class="max-w-xl mx-auto flex items-center gap-2 bg-cream rounded-full px-4 py-2 border border-blush-border">
+                <svg class="w-4 h-4 text-brand shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5" stroke-linecap="round"></path></svg>
+                <input id="search-input" type="text" maxlength="80" oninput="handleSearch(this.value)" placeholder="Search coloring books (e.g. Chunky Animal, Yummy, Little Artists)..." class="w-full bg-transparent text-sm font-semibold text-ink focus:outline-none">
+                <button type="button" onclick="toggleSearch()" class="text-muted hover:text-brand font-bold text-sm cursor-pointer">✕</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 3D EXPANDING CIRCLE POPUP MENU (MOBILE) ==================== -->
+    <div id="circle-burst-halo" class="circle-burst-ring circle-burst-halo lg:hidden" aria-hidden="true"></div>
+    <div id="circle-burst-echo" class="circle-burst-ring circle-burst-echo lg:hidden" aria-hidden="true"></div>
+
+    <!-- Subtle Frosted Backdrop (tap anywhere to close) -->
+    <div id="glass-backdrop" class="glass-backdrop lg:hidden" onclick="closeMobileNav()"></div>
+
+    <!-- Transparent Frosted-Glass Popup Menu -->
+    <nav id="mobile-nav" class="glass-popup-layer lg:hidden" onclick="closeMobileNav()" aria-label="Kidcolors Popup Navigation">
+        <div class="glass-popup-card" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-3.5 px-1">
+                <p class="text-[11px] font-bold uppercase tracking-widest text-ink">
+                    Explore Kidcolors
+                </p>
+                <button type="button" onclick="closeMobileNav()" class="w-7 h-7 rounded-full bg-white/85 border border-blush-border text-ink text-xs font-bold flex items-center justify-center cursor-pointer" aria-label="Close popup">
+                    ✕
+                </button>
+            </div>
+
+            <div class="pill-nav-wrap">
+                <a href="#home" onclick="closeMobileNav()" class="pill-nav-btn">Home</a>
+                <a href="#shop" onclick="closeMobileNav()" class="pill-nav-btn">Shop</a>
+                <a href="#custom-book" onclick="closeMobileNav()" class="pill-nav-btn">Custom Book</a>
+                <a href="#reviews" onclick="closeMobileNav()" class="pill-nav-btn">Reviews</a>
+                <a href="#faq" onclick="closeMobileNav()" class="pill-nav-btn">FAQ</a>
+                <a href="#contact" onclick="closeMobileNav()" class="pill-nav-btn">Contact</a>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-ink/15 flex items-center justify-center gap-2 text-[11px] font-bold">
+                <a href="https://wa.me/923110525587" target="_blank" rel="noopener noreferrer" onclick="closeMobileNav()" class="glass-pill">WhatsApp</a>
+                <a href="https://instagram.com/kidcolors.store" target="_blank" rel="noopener noreferrer" onclick="closeMobileNav()" class="glass-pill">@kidcolors.store</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1">
+
+        <!-- ==================== 3. SPLIT EDITORIAL HERO SECTION ==================== -->
+        <section id="home" class="relative overflow-x-clip pt-6 pb-10 sm:pt-14 sm:pb-20">
+            <!-- Subtle Background Wash -->
+            <div data-parallax="0.12" class="ambient-orb absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-blush rounded-full blur-3xl opacity-85 pointer-events-none"></div>
+            <div data-parallax="-0.08" class="ambient-orb-slow absolute top-32 -left-24 w-60 sm:w-72 h-60 sm:h-72 bg-[#efe3dc] rounded-full blur-3xl opacity-75 pointer-events-none"></div>
+
+            <div class="max-w-[360px] sm:max-w-2xl lg:max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 text-center lg:text-left space-y-4 sm:space-y-6">
+                    <span style="animation-delay:0ms;" class="hero-enter inline-flex items-center bg-white border border-blush-border text-brand text-[11px] sm:text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">
+                        Made in Pakistan
+                    </span>
+                    <h1 style="animation-delay:100ms;" class="hero-enter font-display text-[2rem] sm:text-5xl lg:text-6xl text-ink leading-[1.12]">
+                        Turn Your Child's Photo Into a <span class="text-shimmer">Keepsake Coloring Book</span>
+                    </h1>
+                    <p style="animation-delay:200ms;" class="hero-enter text-sm sm:text-lg text-muted font-medium max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Send one photo and your child's name—we illustrate <strong class="text-ink font-semibold">40 personalized coloring pages</strong> printed on thick <strong class="text-ink font-semibold">100gsm bleed-proof paper</strong>.
+                    </p>
+                    <div style="animation-delay:300ms;" class="hero-enter flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 pt-1">
+                        <a href="#shop" class="btn-3d w-full sm:w-auto bg-brand hover:bg-brand-dark text-white font-display text-base sm:text-lg px-8 py-3.5 rounded-full shadow-md text-center">
+                            Shop Collection
+                        </a>
+                        <a href="#custom-book" class="btn-3d w-full sm:w-auto bg-white hover:bg-blush text-ink border border-blush-border font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full text-center">
+                            Create Custom Book
+                        </a>
+                    </div>
+                    <div style="animation-delay:380ms;" class="hero-enter flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-5 pt-1 text-[11px] sm:text-xs font-semibold text-muted">
+                        <span class="flex items-center gap-1"><span class="text-amber-500 text-xs sm:text-sm">★★★★★</span> 4.9/5 Parent Rating</span>
+                        <span>•</span>
+                        <span>500+ Happy Little Artists</span>
+                    </div>
+                </div>
+
+                <!-- Right Hero Media — PC shows crisp Add.jpeg photo + cute boy sticker; HIDDEN on mobile -->
+                <div class="hidden lg:flex lg:col-span-6 relative justify-center">
+                    <div class="relative w-full max-w-xl">
+                        <!-- Main Hero Photo Card (Add.jpeg) -->
+                        <div class="bg-white p-3 rounded-3xl shadow-xl border border-blush-border">
+                            <div class="bg-[#f4e7d6] rounded-2xl overflow-hidden aspect-[16/10]">
+                                <img src="images/Add.jpeg"
+                                     onerror="handleImgError(this, 'images/for add video.jpeg', 'Kidcolors Coloring Book')"
+                                     alt="Kidcolors personalized coloring book and crayons"
+                                     class="w-full h-full object-cover block">
+                            </div>
+                        </div>
+
+                        <!-- Restored Cute Boy Sticker Cutout (loader-bw.png) -->
+                        <div class="flex items-end justify-center absolute -bottom-10 -left-8 w-32 h-36 bg-white p-2 rounded-2xl shadow-lg border border-blush-border overflow-hidden pointer-events-none z-10">
+                            <img src="images/loader-bw.png"
+                                 onerror="this.parentElement.style.display='none'"
+                                 alt="Kidcolors character"
+                                 class="w-full h-full object-contain">
+                        </div>
+
+                        <!-- Subtle Desktop Labels (no emojis) -->
+                        <div class="absolute -top-4 right-5 bg-white border border-blush-border rounded-xl px-4 py-2 shadow-md pointer-events-none">
+                            <p class="font-display text-sm text-ink leading-none">40 Custom Pages</p>
+                            <p class="text-[10px] font-semibold text-muted mt-0.5">Illustrated from 1 photo</p>
+                        </div>
+
+                        <div class="absolute -bottom-4 -right-3 bg-brand text-white rounded-xl px-4 py-2 shadow-md pointer-events-none">
+                            <p class="font-display text-sm leading-none">100gsm No-Bleed</p>
+                            <p class="text-[10px] font-medium text-white/90 mt-0.5">Marker &amp; crayon safe</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. FLAGSHIP SPOTLIGHT: LITTLE ARTISTS WORLD ==================== -->
+        <section id="custom-book" class="max-w-[360px] sm:max-w-2xl lg:max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pb-10 sm:pb-20 reveal">
+            <div class="bg-white rounded-3xl border border-blush-border shadow-lg p-3.5 sm:p-8 lg:p-10 w-full grid lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-10 items-center">
+                <!-- Left Visual — real VIDEO (root 0302.mp4) with for add video.jpeg poster -->
+                <div class="lg:col-span-6 space-y-2.5 sm:space-y-4">
+                    <div class="relative w-full max-w-[260px] mx-auto lg:max-w-none rounded-2xl overflow-hidden shadow-md bg-[#f4e7d6] border border-blush-border aspect-[4/3]">
+                        <video autoplay muted loop playsinline preload="metadata" poster="images/for add video.jpeg" class="hero-loop-video block">
+                            <source src="0302.mp4" type="video/mp4">
+                        </video>
+                        <span class="pointer-events-none absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-ink/85 text-white text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full">Flagship Edition</span>
+                    </div>
+                    <!-- 3-Step Boxes — compact height on mobile -->
+                    <div class="grid grid-cols-3 gap-1.5 sm:gap-3 w-full max-w-[260px] mx-auto lg:max-w-none text-center">
+                        <div class="bg-cream rounded-xl p-1.5 sm:p-3 border border-blush-border">
+                            <span class="w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-brand text-white text-[9px] sm:text-xs font-bold inline-flex items-center justify-center mb-0.5 sm:mb-1">1</span>
+                            <p class="text-[9px] sm:text-xs font-bold text-ink leading-tight">Upload</p>
+                        </div>
+                        <div class="bg-cream rounded-xl p-1.5 sm:p-3 border border-blush-border">
+                            <span class="w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-brand text-white text-[9px] sm:text-xs font-bold inline-flex items-center justify-center mb-0.5 sm:mb-1">2</span>
+                            <p class="text-[9px] sm:text-xs font-bold text-ink leading-tight">Add Name</p>
+                        </div>
+                        <div class="bg-cream rounded-xl p-1.5 sm:p-3 border border-blush-border">
+                            <span class="w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-brand text-white text-[9px] sm:text-xs font-bold inline-flex items-center justify-center mb-0.5 sm:mb-1">3</span>
+                            <p class="text-[9px] sm:text-xs font-bold text-ink leading-tight">40 Pages</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Details -->
+                <div class="lg:col-span-6 space-y-2.5 sm:space-y-5 text-center lg:text-left">
+                    <span class="inline-block bg-blush text-brand text-[10px] sm:text-xs font-bold uppercase tracking-widest px-3 sm:px-4 py-1 sm:py-1.5 rounded-full">
+                        Personalized Keepsake Gift
+                    </span>
+                    <h2 class="font-display text-xl sm:text-4xl lg:text-5xl text-ink">Little Artists World</h2>
+                    <p class="text-muted font-medium text-xs sm:text-base lg:text-lg leading-relaxed">
+                        Send one favorite photo and your child's name—our artists turn them into the star of <strong class="text-ink font-semibold">40 custom-illustrated coloring pages</strong> printed on 100gsm bleed-proof paper.
+                    </p>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-1.5 sm:gap-2">
+                        <span class="bg-cream border border-blush-border text-ink px-3 py-1 rounded-full text-[10px] sm:text-xs font-semibold">40 Custom Pages</span>
+                        <span class="bg-cream border border-blush-border text-ink px-3 py-1 rounded-full text-[10px] sm:text-xs font-semibold">100gsm No-Bleed</span>
+                        <span class="bg-cream border border-blush-border text-brand px-3 py-1 rounded-full text-[10px] sm:text-xs font-semibold">Buy 2+ Get 30% OFF</span>
+                    </div>
+                    <!-- COD Note: HIDDEN on mobile only -->
+                    <p class="hidden sm:block text-xs font-medium text-muted bg-blush px-4 py-2.5 rounded-xl border border-blush-border">
+                        Note: Because each book is custom illustrated, Cash on Delivery (COD) is not available for Little Artists World.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-4 pt-1">
+                        <div>
+                            <p class="text-[10px] sm:text-xs font-bold text-muted uppercase">Price</p>
+                            <p class="font-display text-xl sm:text-3xl text-brand">Rs. 999</p>
+                        </div>
+                        <button type="button" onclick="addToCart('Little Artists World', this)" class="btn-3d w-full sm:flex-1 bg-brand hover:bg-brand-dark text-white font-display text-base sm:text-lg py-3 sm:py-3.5 px-6 sm:px-8 rounded-full shadow-md cursor-pointer">
+                            Personalize &amp; Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. MODERN E-COMMERCE SHOP GRID ==================== -->
+        <section id="shop" class="max-w-[360px] sm:max-w-2xl lg:max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pb-12 sm:pb-20 reveal">
+            <div class="text-center mb-5 sm:mb-10 space-y-2 sm:space-y-3">
+                <span class="text-brand font-bold text-[11px] sm:text-xs uppercase tracking-widest">Kidcolors Collection</span>
+                <h2 class="font-display text-2xl sm:text-4xl text-ink">Explore Our Coloring Books</h2>
+                <p class="text-muted font-semibold text-xs sm:text-base max-w-xl mx-auto">Aesthetic, calming, and fun illustrations designed for kids and creative minds of all ages.</p>
+
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 pt-2 sm:pt-4">
+                    <button type="button" onclick="filterProducts('all', this)" class="filter-btn bg-brand text-white font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full shadow-sm transition cursor-pointer">All</button>
+                    <button type="button" onclick="filterProducts('personalized', this)" class="filter-btn bg-white text-ink border border-blush-border hover:border-brand font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full transition cursor-pointer">Personalized</button>
+                    <button type="button" onclick="filterProducts('classic', this)" class="filter-btn bg-white text-ink border border-blush-border hover:border-brand font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full transition cursor-pointer">Classic Books</button>
+                    <button type="button" onclick="filterProducts('bestseller', this)" class="filter-btn bg-white text-ink border border-blush-border hover:border-brand font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full transition cursor-pointer">Best Sellers</button>
+                </div>
+            </div>
+
+            <div id="product-grid" class="stage-3d grid grid-cols-2 gap-2.5 sm:gap-7 lg:gap-8"></div>
+        </section>
+
+        <!-- ==================== 6. HAPPY PARENTS REVIEWS (COMPACT ON MOBILE) ==================== -->
+        <section id="reviews" class="max-w-[360px] sm:max-w-2xl lg:max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pb-10 sm:pb-20 reveal">
+            <div class="text-center mb-5 sm:mb-10">
+                <span class="text-brand font-bold text-[11px] sm:text-xs uppercase tracking-widest">Social Proof</span>
+                <h2 class="font-display text-2xl sm:text-4xl text-ink mt-1">Happy Parents Reviews</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-2.5 sm:gap-6">
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 border border-blush-border shadow-sm space-y-1.5 sm:space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-amber-400 text-xs sm:text-base">★★★★★</span>
+                        <span class="text-[9px] sm:text-[11px] font-bold text-brand bg-blush px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full">✓ Verified</span>
+                    </div>
+                    <p class="text-[11px] sm:text-sm font-semibold text-ink/85 leading-snug sm:leading-relaxed">"My son was overjoyed seeing his own name and face turned into cute coloring pages! No bleed with markers."</p>
+                    <div class="flex items-baseline gap-1.5 sm:block">
+                        <p class="font-bold text-ink text-xs sm:text-sm">Ayesha Khan</p>
+                        <p class="text-[10px] sm:text-xs text-muted font-medium">Islamabad</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 border border-blush-border shadow-sm space-y-1.5 sm:space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-amber-400 text-xs sm:text-base">★★★★★</span>
+                        <span class="text-[9px] sm:text-[11px] font-bold text-brand bg-blush px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full">✓ Verified</span>
+                    </div>
+                    <p class="text-[11px] sm:text-sm font-semibold text-ink/85 leading-snug sm:leading-relaxed">"Chunky Animal and Yummy Zone are so aesthetic! Even I enjoy coloring them with my daughter every evening."</p>
+                    <div class="flex items-baseline gap-1.5 sm:block">
+                        <p class="font-bold text-ink text-xs sm:text-sm">Hamza Raza</p>
+                        <p class="text-[10px] sm:text-xs text-muted font-medium">Lahore</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 border border-blush-border shadow-sm space-y-1.5 sm:space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-amber-400 text-xs sm:text-base">★★★★★</span>
+                        <span class="text-[9px] sm:text-[11px] font-bold text-brand bg-blush px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full">✓ Verified</span>
+                    </div>
+                    <p class="text-[11px] sm:text-sm font-semibold text-ink/85 leading-snug sm:leading-relaxed">"Ordered Little Artists World as a birthday gift—arrived beautifully packed in Rawalpindi. Super sweet team!"</p>
+                    <div class="flex items-baseline gap-1.5 sm:block">
+                        <p class="font-bold text-ink text-xs sm:text-sm">Sana Malik</p>
+                        <p class="text-[10px] sm:text-xs text-muted font-medium">Rawalpindi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. INTERACTIVE FAQ ACCORDION (IMAGE HIDDEN ON MOBILE) ==================== -->
+        <section id="faq" class="max-w-[360px] sm:max-w-2xl lg:max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pb-10 sm:pb-20 reveal">
+            <div class="text-center mb-5 sm:mb-10">
+                <span class="text-brand font-bold text-[11px] sm:text-xs uppercase tracking-widest">Got Questions?</span>
+                <h2 class="font-display text-2xl sm:text-4xl text-ink mt-1">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-5 sm:gap-8 items-center">
+                <!-- Original FAQ Image Banner (faq-girl.png.jpg) — HIDDEN on mobile -->
+                <div class="hidden lg:block lg:col-span-5">
+                    <div class="bg-white p-3 rounded-[2rem] border border-blush-border shadow-lg shadow-brand/10">
+                        <img src="images/faq-girl.png.jpg"
+                             onerror="handleImgError(this, '', 'Kidcolors FAQ')"
+                             alt="Frequently Asked Questions - Kidcolors"
+                             class="w-full h-auto rounded-[1.5rem] block object-contain bg-[#f4e7d6]">
+                    </div>
+                </div>
+
+                <!-- Interactive Accordion -->
+                <div class="col-span-full lg:col-span-7 space-y-2.5 sm:space-y-3.5">
+                    <div class="faq-item open bg-white rounded-2xl sm:rounded-3xl border border-blush-border shadow-sm">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-4 sm:px-6 py-3.5 sm:py-5 text-left flex items-center justify-between gap-3 text-sm sm:text-base font-bold text-ink cursor-pointer">
+                            <span>What makes your coloring books special?</span>
+                            <span class="faq-plus text-xl sm:text-2xl text-brand transition-transform duration-300 leading-none shrink-0">+</span>
+                        </button>
+                        <div class="faq-content px-4 sm:px-6">
+                            <p class="pb-4 sm:pb-5 text-xs sm:text-base text-muted font-semibold">High-quality, unique aesthetic designs crafted with love — plus our flagship Little Artists World book is personalized with your child's own photo and name.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-2xl sm:rounded-3xl border border-blush-border shadow-sm">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-4 sm:px-6 py-3.5 sm:py-5 text-left flex items-center justify-between gap-3 text-sm sm:text-base font-bold text-ink cursor-pointer">
+                            <span>Are they for kids or adults?</span>
+                            <span class="faq-plus text-xl sm:text-2xl text-brand transition-transform duration-300 leading-none shrink-0">+</span>
+                        </button>
+                        <div class="faq-content px-4 sm:px-6">
+                            <p class="pb-4 sm:pb-5 text-xs sm:text-base text-muted font-semibold">For all ages! Both kids and adults love our cozy, clean-lined illustrations for relaxing screen-free fun.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-2xl sm:rounded-3xl border border-blush-border shadow-sm">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-4 sm:px-6 py-3.5 sm:py-5 text-left flex items-center justify-between gap-3 text-sm sm:text-base font-bold text-ink cursor-pointer">
+                            <span>What paper do you use?</span>
+                            <span class="faq-plus text-xl sm:text-2xl text-brand transition-transform duration-300 leading-none shrink-0">+</span>
+                        </button>
+                        <div class="faq-content px-4 sm:px-6">
+                            <p class="pb-4 sm:pb-5 text-xs sm:text-base text-muted font-semibold">We use premium thick 100gsm paper that feels smooth under crayons, colored pencils, and markers.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-2xl sm:rounded-3xl border border-blush-border shadow-sm">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-4 sm:px-6 py-3.5 sm:py-5 text-left flex items-center justify-between gap-3 text-sm sm:text-base font-bold text-ink cursor-pointer">
+                            <span>Can I use markers?</span>
+                            <span class="faq-plus text-xl sm:text-2xl text-brand transition-transform duration-300 leading-none shrink-0">+</span>
+                        </button>
+                        <div class="faq-content px-4 sm:px-6">
+                            <p class="pb-4 sm:pb-5 text-xs sm:text-base text-muted font-semibold">Yes, no bleed! Our 100gsm paper keeps colors crisp without ruining the next page.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item bg-white rounded-2xl sm:rounded-3xl border border-blush-border shadow-sm">
+                        <button type="button" onclick="toggleFaq(this)" class="w-full px-4 sm:px-6 py-3.5 sm:py-5 text-left flex items-center justify-between gap-3 text-sm sm:text-base font-bold text-ink cursor-pointer">
+                            <span>How does the custom photo book work?</span>
+                            <span class="faq-plus text-xl sm:text-2xl text-brand transition-transform duration-300 leading-none shrink-0">+</span>
+                        </button>
+                        <div class="faq-content px-4 sm:px-6">
+                            <p class="pb-4 sm:pb-5 text-xs sm:text-base text-muted font-semibold">Simply add Little Artists World to your bag, upload one clear photo and enter your child's name at checkout, complete payment via JazzCash or Bank Transfer, and we'll craft 40 custom coloring pages!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. ABOUT THE CREATOR ("HI, I'M UMAR") — WITH REAL PHOTO ==================== -->
+        <section id="about" class="max-w-[360px] sm:max-w-2xl lg:max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pb-12 sm:pb-20 reveal">
+            <div class="bg-white rounded-3xl sm:rounded-[2.5rem] border border-blush-border shadow-lg shadow-brand/5 p-4 sm:p-10 lg:p-14 w-full grid lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-44 sm:w-80">
+                        <div class="aspect-[4/5] rounded-3xl sm:rounded-[2.5rem] overflow-hidden border-[6px] sm:border-8 border-cream shadow-xl bg-blush">
+                            <img src="images/umar.jpg"
+                                 onerror="handleImgError(this, 'images/for add video.jpeg', 'Umar — Creator')"
+                                 alt="Umar creator of Kidcolors"
+                                 class="w-full h-full umar-portrait">
+                        </div>
+                        <div class="absolute -bottom-3.5 sm:-bottom-4 left-1/2 -translate-x-1/2 bg-brand text-white px-4 sm:px-6 py-2 sm:py-2.5 rounded-full shadow-lg whitespace-nowrap">
+                            <span class="font-display text-xs sm:text-base">Hi, I'm Umar</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 text-center lg:text-left space-y-3 sm:space-y-4 pt-3 lg:pt-0">
+                    <span class="text-brand font-bold text-[11px] sm:text-xs uppercase tracking-widest">Our Story</span>
+                    <h2 class="font-display text-2xl sm:text-4xl text-ink">Made for Calm, Happy, Screen-Free Moments</h2>
+                    <p class="text-muted font-semibold text-xs sm:text-lg leading-relaxed">
+                        I'm <strong class="text-ink">Umar</strong>, the creator of Kidcolors — a little dream born from my love for fun drawings, soft colors, and happy moments. Each book is crafted with care to bring smiles, comfort, and calm to your child's day.
+                    </p>
+                    <p class="text-muted font-semibold text-xs sm:text-base leading-relaxed">
+                        The photo you send becomes the star of a <strong class="text-ink">40-page coloring book</strong> — turning your child's imagination into a keepsake full of joy, free from screens and full of creativity.
+                    </p>
+                    <div class="grid grid-cols-3 lg:flex lg:flex-wrap justify-center lg:justify-start gap-3 sm:gap-6 pt-2">
+                        <div class="bg-cream lg:bg-transparent rounded-2xl p-2.5 lg:p-0">
+                            <p class="font-display text-lg sm:text-2xl text-brand">40 Pages</p>
+                            <p class="text-[10px] sm:text-xs font-bold text-muted">Custom Art</p>
+                        </div>
+                        <div class="bg-cream lg:bg-transparent rounded-2xl p-2.5 lg:p-0">
+                            <p class="font-display text-lg sm:text-2xl text-brand">100gsm</p>
+                            <p class="text-[10px] sm:text-xs font-bold text-muted">No-Bleed</p>
+                        </div>
+                        <div class="bg-cream lg:bg-transparent rounded-2xl p-2.5 lg:p-0">
+                            <p class="font-display text-lg sm:text-2xl text-brand">100%</p>
+                            <p class="text-[10px] sm:text-xs font-bold text-muted">With Love</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 10. NEWSLETTER / VIP CLUB + CONTACT ==================== -->
+        <section id="contact" class="max-w-[360px] sm:max-w-2xl lg:max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pb-12 sm:pb-20 reveal">
+            <div class="grid lg:grid-cols-12 gap-4 sm:gap-6">
+                <!-- Contact Card -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-8 border border-blush-border shadow-sm space-y-4 sm:space-y-5">
+                    <h2 class="font-display text-xl sm:text-3xl text-brand text-center sm:text-left">Let's Stay in Touch</h2>
+                    <div class="space-y-2.5 sm:space-y-3">
+                        <a href="mailto:kidcolors3@gmail.com" class="flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-cream hover:bg-blush transition">
+                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white text-brand flex items-center justify-center shadow-sm shrink-0">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-[10px] sm:text-[11px] font-bold text-brand uppercase">Email</p>
+                                <p class="font-bold text-ink text-xs sm:text-sm break-all">kidcolors3@gmail.com</p>
+                            </div>
+                        </a>
+                        <a href="https://wa.me/923110525587" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-cream hover:bg-blush transition">
+                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white text-brand flex items-center justify-center shadow-sm shrink-0">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1-4.6A9 9 0 1 1 21 12z" stroke-linejoin="round"></path></svg>
+                            </span>
+                            <div>
+                                <p class="text-[10px] sm:text-[11px] font-bold text-brand uppercase">WhatsApp</p>
+                                <p class="font-bold text-ink text-xs sm:text-sm">03110525587</p>
+                            </div>
+                        </a>
+                        <a href="https://instagram.com/kidcolors.store" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3 sm:p-3.5 rounded-2xl bg-cream hover:bg-blush transition">
+                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white text-brand flex items-center justify-center shadow-sm shrink-0">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg>
+                            </span>
+                            <div>
+                                <p class="text-[10px] sm:text-[11px] font-bold text-brand uppercase">Instagram</p>
+                                <p class="font-bold text-ink text-xs sm:text-sm">@kidcolors.store</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- VIP Club Newsletter -->
+                <div class="lg:col-span-7 bg-brand text-white rounded-3xl p-6 sm:p-10 shadow-lg flex flex-col justify-center space-y-4 sm:space-y-5 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-white/10 rounded-full pointer-events-none"></div>
+                    <span class="inline-block w-fit bg-white/20 text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full">Kidcolors VIP Club</span>
+                    <h2 class="font-display text-2xl sm:text-4xl leading-tight">Get 10% Off Your First Coloring Book</h2>
+                    <p class="text-white/90 font-medium text-xs sm:text-base max-w-lg">Join parents across Pakistan for early access to new themes, printable coloring sheets, and exclusive offers.</p>
+                    <form onsubmit="subscribeNewsletter(event)" class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 pt-1">
+                        <input type="text" id="newsletter-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+                        <input type="email" id="newsletter-email" required maxlength="120" placeholder="Enter your email address" class="flex-1 px-4 sm:px-5 py-3 sm:py-3.5 rounded-full text-ink font-semibold text-xs sm:text-sm focus:outline-none">
+                        <button type="submit" class="bg-ink hover:bg-[#2c221f] text-white font-display text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-3.5 rounded-full shadow-md transition active:scale-95 cursor-pointer">
+                            Join Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER (COMPACT LOW-HEIGHT MOBILE) ==================== -->
+    <footer class="bg-white border-t border-blush-border py-3 px-3.5 sm:py-5 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <div class="flex items-center justify-between gap-2 sm:gap-6">
+                <a href="#home" class="flex items-center gap-1.5 shrink-0">
+                    <img src="images/favicon.png.png" alt="Kidcolors" class="w-6 h-6 sm:w-7 sm:h-7 object-contain">
+                    <span class="font-display text-base sm:text-xl text-brand leading-none">Kidcolors</span>
+                </a>
+                <nav aria-label="Footer navigation" class="flex items-center gap-2.5 sm:gap-5 text-[11px] sm:text-sm font-bold text-muted">
+                    <a href="shop.html" class="hover:text-brand transition">Shop</a>
+                    <a href="cart.html" class="hover:text-brand transition">Cart</a>
+                    <a href="checkout.html" class="hover:text-brand transition">Checkout</a>
+                    <a href="contact.html" class="hover:text-brand transition">Contact</a>
+                </nav>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-blush-border/70 sm:pt-0 sm:border-t-0 sm:gap-4 text-[10px] sm:text-xs font-semibold text-muted">
+                <span>© 2026 kidcolors.store</span>
+                <div class="flex items-center gap-2.5 text-brand font-bold">
+                    <a href="https://wa.me/923110525587" target="_blank" rel="noopener noreferrer" class="hover:text-brand-dark transition">03110525587</a>
+                    <a href="mailto:kidcolors3@gmail.com" aria-label="Email Kidcolors" class="inline-flex items-center gap-1 hover:text-brand-dark transition">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                        <span class="hidden sm:inline">kidcolors3@gmail.com</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 11. SLIDE-OVER SHOPPING CART DRAWER (COMPACT HALF-WIDTH) ==================== -->
+    <div id="cart-backdrop" onclick="closeCart()" class="fixed inset-0 bg-ink/40 backdrop-blur-sm z-50 hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-[62%] min-w-[232px] max-w-[270px] sm:w-[300px] sm:max-w-[320px] bg-white z-50 shadow-2xl transform translate-x-full flex flex-col">
+        <div class="bg-brand text-white px-3.5 sm:px-5 py-3 sm:py-4 flex items-center justify-between">
+            <h3 class="font-display text-base sm:text-xl">Your Bag</h3>
+            <button type="button" onclick="closeCart()" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/20 hover:bg-white/35 text-xs sm:text-sm font-bold cursor-pointer">✕</button>
+        </div>
+
+        <!-- Free Delivery Progress Bar -->
+        <div class="px-3.5 sm:px-5 py-2.5 sm:py-3 bg-cream border-b border-blush-border">
+            <p id="shipping-text" class="text-[10px] sm:text-xs font-bold text-ink text-center mb-1.5 leading-snug">Add Rs. 2,500 more for FREE delivery!</p>
+            <div class="w-full h-2 bg-blush-border rounded-full overflow-hidden">
+                <div id="shipping-bar" class="h-full bg-brand rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items (scrollbar hidden) -->
+        <div id="cart-items" class="flex-1 overflow-y-auto no-scrollbar p-2.5 sm:p-4 space-y-2.5"></div>
+
+        <!-- Drawer Footer -->
+        <div class="p-3 sm:p-4 border-t border-blush-border bg-cream space-y-2 sm:space-y-2.5">
+            <div class="cart-bundle-status hidden"></div>
+            <div class="flex items-center justify-between font-display text-sm sm:text-lg text-ink">
+                <span>Total</span>
+                <span id="cart-subtotal" class="text-brand">Rs. 0</span>
+            </div>
+            <button type="button" onclick="openCheckout()" class="w-full bg-brand hover:bg-brand-dark text-white font-display text-xs sm:text-base py-2.5 sm:py-3 rounded-full shadow-lg shadow-brand/20 transition active:scale-95 cursor-pointer">
+                Checkout →
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== SMART 1-BOOK UPSELL POPUP (30% OFF) ==================== -->
+    <div id="upsell-modal" class="fixed inset-0 bg-ink/55 backdrop-blur-sm z-[65] hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-[2rem] border-2 border-blush-border p-5 sm:p-6 max-w-[345px] sm:max-w-md w-full relative shadow-2xl animate-bounce-in max-h-[90vh] overflow-y-auto no-scrollbar">
+            <button type="button" onclick="continueWithOneBook()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-cream text-brand text-xs font-bold hover:bg-brand hover:text-white transition cursor-pointer" aria-label="Close">✕</button>
+
+            <div class="text-center space-y-2 mb-4">
+                <span class="inline-block bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Bundle Offer</span>
+                <h3 class="font-display text-xl sm:text-2xl text-ink leading-tight">Add 1 More Book for <span class="text-brand">30% OFF</span></h3>
+                <p class="text-xs sm:text-sm font-medium text-muted leading-relaxed">
+                    <span id="upsell-added-name" class="text-ink font-semibold">1 book</span> is in your bag.
+                </p>
+            </div>
+
+            <!-- 2 Action Buttons -->
+            <div class="space-y-2.5">
+                <button type="button" id="upsell-add-more-btn" onclick="showUpsellBooks()" class="btn-3d w-full bg-brand hover:bg-brand-dark text-white font-semibold text-sm sm:text-base py-3 px-4 rounded-full shadow-md cursor-pointer">
+                    Add 1 More Book (30% OFF)
+                </button>
+
+                <!-- Other 4 books picker (opens when user clicks "Add 1 More Book") -->
+                <div id="upsell-books-wrap" class="hidden space-y-2 pt-1">
+                    <p class="text-[11px] font-bold text-brand text-center uppercase tracking-wide">Pick your 2nd book for 30% OFF:</p>
+                    <div id="upsell-books-grid" class="space-y-2"></div>
+                </div>
+
+                <button type="button" onclick="continueWithOneBook()" class="w-full bg-cream hover:bg-blush text-ink border border-blush-border font-bold text-xs sm:text-sm py-2.5 rounded-full transition cursor-pointer">
+                    Continue with 1 Book
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== QUICK VIEW MODAL ==================== -->
+    <div id="quickview-modal" class="fixed inset-0 bg-ink/50 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-3xl sm:rounded-[2.5rem] p-4 sm:p-8 max-w-[330px] sm:max-w-2xl w-full relative shadow-2xl animate-bounce-in max-h-[90vh] overflow-y-auto no-scrollbar">
+            <button type="button" onclick="closeQuickView()" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-cream text-brand font-bold hover:bg-brand hover:text-white transition cursor-pointer z-10">✕</button>
+            <div class="grid sm:grid-cols-2 gap-4 sm:gap-6 items-center">
+                <img id="qv-img" src="images/prod1-main.png" alt="Preview" class="w-full max-h-64 sm:max-h-none aspect-[4/3] sm:aspect-[4/5] object-cover rounded-2xl sm:rounded-3xl bg-cream border border-blush-border">
+                <div class="space-y-2.5 sm:space-y-3.5 text-center sm:text-left">
+                    <span id="qv-badge" class="inline-block bg-blush text-brand text-[10px] sm:text-[11px] font-bold px-3 py-1 rounded-full"></span>
+                    <h3 id="qv-title" class="font-display text-xl sm:text-3xl text-ink"></h3>
+                    <div class="text-amber-400 text-xs sm:text-sm">★★★★★ <span id="qv-rating" class="text-muted text-xs font-bold"></span></div>
+                    <p id="qv-price" class="font-display text-xl sm:text-2xl text-brand"></p>
+                    <p id="qv-desc" class="text-xs sm:text-sm font-semibold text-muted leading-relaxed"></p>
+                    <button type="button" id="qv-btn" class="w-full bg-brand hover:bg-brand-dark text-white font-semibold text-sm sm:text-base py-3 sm:py-3.5 rounded-full shadow-md transition cursor-pointer">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 12. BOUTIQUE CHECKOUT MODAL ==================== -->
+    <div id="checkout-modal" class="fixed inset-0 bg-ink/55 backdrop-blur-sm z-50 hidden items-center justify-center p-2.5 sm:p-4">
+        <div class="bg-white rounded-[1.75rem] border border-blush-border max-w-[360px] sm:max-w-lg lg:max-w-[780px] w-full my-auto shadow-2xl shadow-ink/20 relative max-h-[92vh] overflow-y-auto no-scrollbar animate-bounce-in">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-4 bg-cream/70 border-b border-blush-border sticky top-0 z-10 backdrop-blur-md">
+                <div>
+                    <h2 class="font-display text-lg sm:text-2xl text-brand leading-none">Checkout</h2>
+                    <p class="text-[10px] sm:text-[11px] font-semibold text-muted mt-0.5">Complete your order in under a minute</p>
+                </div>
+                <button type="button" onclick="closeCheckout()" aria-label="Close checkout" class="w-8 h-8 rounded-full bg-white border border-blush-border text-muted hover:bg-brand hover:border-brand hover:text-white transition flex items-center justify-center cursor-pointer">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Two-Column Desktop Body / Single-Column Mobile -->
+            <div class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+                <!-- Left Column: Customer, Personalization & Address -->
+                <div class="lg:col-span-7 space-y-4">
+                    <input type="text" id="co-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+                    <!-- Step 1: Contact Details -->
+                    <div class="space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="co-step-num">1</span>
+                            <h3 class="text-xs font-bold text-ink tracking-wide">Contact Details</h3>
+                        </div>
+                        <div>
+                            <label for="co-name" class="co-label">Full Name</label>
+                            <input type="text" id="co-name" maxlength="80" placeholder="e.g. Ayesha Khan" class="co-input">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="co-email" class="co-label">Email Address</label>
+                                <input type="email" id="co-email" maxlength="120" placeholder="you@email.com" class="co-input">
+                            </div>
+                            <div>
+                                <label for="co-whatsapp" class="co-label">WhatsApp #</label>
+                                <input type="text" id="co-whatsapp" maxlength="20" placeholder="03XX XXXXXXX" class="co-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conditional Little Artists World Personalization Section -->
+                    <div id="personalization-box" class="hidden bg-blush/80 p-3.5 rounded-2xl border border-blush-border space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-white border border-blush-border text-brand flex items-center justify-center shrink-0">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                                </span>
+                                <h3 class="font-display text-sm text-brand leading-none">Little Artists World</h3>
+                            </div>
+                            <span id="personalization-count-badge" class="bg-white border border-blush-border text-brand text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0">1 photo needed</span>
+                        </div>
+                        <div id="personalization-slots" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- Step 2: Delivery Address -->
+                    <div class="space-y-2.5 pt-1 border-t border-blush-border/70">
+                        <div class="flex items-center gap-2 pt-2">
+                            <span class="co-step-num">2</span>
+                            <h3 class="text-xs font-bold text-ink tracking-wide">Delivery Address</h3>
+                        </div>
+                        <div>
+                            <label for="co-address" class="co-label">House, Street &amp; Area</label>
+                            <textarea id="co-address" rows="2" maxlength="240" placeholder="House #, Street, Sector / Area" class="co-input resize-none"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="co-city" class="co-label">City</label>
+                                <select id="co-city" class="co-input bg-cream/60">
+                                    <option value="">Select City</option>
+                                    <option>Rawalpindi</option><option>Islamabad</option><option>Wah Cantonment</option>
+                                    <option>Lahore</option><option>Faisalabad</option><option>Multan</option>
+                                    <option>Gujranwala</option><option>Sialkot</option><option>Gujrat</option>
+                                    <option>Sargodha</option><option>Sahiwal</option><option>Okara</option>
+                                    <option>Bahawalpur</option><option>Abbottabad</option><option>Mardan</option>
+                                    <option>Peshawar</option><option>Karachi</option><option>Hyderabad</option>
+                                    <option>Sukkur</option><option>Quetta</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="co-country" class="co-label">Country</label>
+                                <input type="text" id="co-country" value="Pakistan" placeholder="Country" class="co-input">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Promo, Summary, Payment & Confirm -->
+                <div class="lg:col-span-5 lg:border-l lg:border-blush-border lg:pl-6 flex flex-col gap-3.5">
+                    <!-- Promo Code -->
+                    <div>
+                        <label for="co-coupon" class="co-label">Promo Code</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="co-coupon" placeholder="Enter code" class="co-input flex-1 uppercase !py-2">
+                            <button type="button" onclick="applyCouponCode()" class="px-4 py-2 rounded-xl bg-blush border border-brand/30 text-brand font-bold text-xs hover:bg-brand hover:border-brand hover:text-white transition cursor-pointer shrink-0">Apply</button>
+                        </div>
+                    </div>
+
+                    <!-- Receipt-Style Order Summary Card -->
+                    <div class="bg-cream border border-blush-border rounded-2xl overflow-hidden">
+                        <div class="px-3.5 py-2 bg-blush/60 border-b border-blush-border flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-muted">Order Summary</span>
+                            <svg class="w-3.5 h-3.5 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        </div>
+                        <div class="p-3.5 space-y-2">
+                            <div class="flex items-center justify-between text-xs font-semibold text-muted">
+                                <span>Subtotal</span>
+                                <span id="co-subtotal-val" class="font-bold text-ink">Rs. 0</span>
+                            </div>
+                            <div id="co-bundle-row" class="hidden flex items-center justify-between text-xs font-bold text-emerald-700 bg-emerald-50/80 border border-emerald-200/70 rounded-lg px-2 py-1">
+                                <span>30% Bundle OFF</span>
+                                <span id="co-bundle-val">− Rs. 0</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs font-semibold text-muted">
+                                <span id="co-delivery-label">Delivery Charges</span>
+                                <span id="co-delivery-val" class="font-bold text-brand">Select city</span>
+                            </div>
+                            <p id="co-discount-note" class="hidden text-[11px] font-bold text-emerald-700 text-right"></p>
+                            <div class="border-t border-blush-border pt-2.5 mt-1 flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-[11px] font-bold text-ink leading-none">Total to Pay</p>
+                                    <p class="text-[9.5px] font-semibold text-muted mt-0.5">Unique amount for verification</p>
+                                </div>
+                                <p id="co-payable" class="font-display text-xl sm:text-2xl text-brand leading-none text-right">Rs. 0.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method Selector -->
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="co-step-num">3</span>
+                            <h3 class="text-xs font-bold text-ink tracking-wide">Payment Method</h3>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="openPayModal(this, 'JazzCash', 'PK998JCMA11029231105255', 'Kidcolors')" class="pay-opt co-pay-card">
+                                <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                                <span>JazzCash</span>
+                            </button>
+                            <button type="button" onclick="openPayModal(this, 'Bank Transfer', '12345678', 'Meezan Bank')" class="pay-opt co-pay-card">
+                                <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 18 0"/><path d="M5 21V10"/><path d="M19 21V10"/><path d="M9 21V10"/><path d="M15 21V10"/><path d="m12 3 9 5H3Z"/></svg>
+                                <span>Bank</span>
+                            </button>
+                            <button type="button" id="co-cod-btn" onclick="selectCOD(this)" class="pay-opt co-pay-card">
+                                <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+                                <span class="cod-label">COD</span>
+                            </button>
+                        </div>
+                        <p id="cod-note" class="hidden text-[10px] font-semibold text-muted bg-cream border border-blush-border rounded-lg px-2.5 py-1.5 mt-2">
+                            COD is unavailable for custom Little Artists World orders.
+                        </p>
+
+                        <!-- 11-Digit TID Input -->
+                        <div id="tid-wrap" class="hidden mt-2.5 bg-blush/70 border border-brand/35 rounded-xl p-2.5">
+                            <label for="co-tid" class="co-label !text-brand">Transaction ID (TID)</label>
+                            <input type="text" id="co-tid" maxlength="32" placeholder="Enter 11-digit TID here" class="co-input !bg-white !border-brand/50 !font-bold">
+                        </div>
+                    </div>
+
+                    <!-- Confirm Action -->
+                    <div class="mt-auto pt-1">
+                        <button type="button" id="co-confirm-btn" onclick="placeOrder()" class="btn-3d w-full bg-brand hover:bg-brand-dark text-white font-display text-base sm:text-lg py-3 rounded-xl shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <span>Confirm Order</span>
+                        </button>
+                        <p class="text-[10px] font-semibold text-muted text-center mt-2">Confirmation sent via Email &amp; WhatsApp</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PAYMENT DETAILS MODAL ==================== -->
+    <div id="pay-modal" class="fixed inset-0 bg-ink/60 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] p-7 max-w-sm w-full text-center relative shadow-2xl animate-bounce-in">
+            <button type="button" onclick="closePayModal()" class="absolute top-4 right-4 text-muted hover:text-brand font-bold text-xl cursor-pointer">✕</button>
+            <h3 id="pm-title" class="font-display text-2xl text-brand mb-4">JazzCash</h3>
+            <div class="bg-cream rounded-2xl p-4 text-left space-y-2 border border-blush-border mb-5 text-sm">
+                <p><strong>Account Name:</strong> <span id="pm-name">Kidcolors</span></p>
+                <p><strong>Account / Raast ID:</strong> <span id="pm-num" class="break-all font-bold text-brand"></span></p>
+            </div>
+            <button type="button" id="pm-copy" onclick="copyText('pm-num', 'pm-copy', 'Copy ID')" class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-3 rounded-full transition cursor-pointer">
+                Copy ID
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== ORDER CONFIRMED POPUP ==================== -->
+    <div id="success-modal" class="fixed inset-0 bg-ink/65 backdrop-blur-sm z-[70] hidden items-center justify-center p-4">
+        <div class="bg-cream border-4 border-brand rounded-[2.5rem] p-8 max-w-sm w-full text-center shadow-2xl relative overflow-hidden animate-bounce-in">
+            <!-- Confetti Sparkles -->
+            <span class="sparkle bg-brand" style="left:12%; animation-delay:0s;"></span>
+            <span class="sparkle bg-[#7ec8e3]" style="left:28%; animation-delay:0.3s;"></span>
+            <span class="sparkle bg-amber-400" style="left:50%; animation-delay:0.15s;"></span>
+            <span class="sparkle bg-pink-300" style="left:72%; animation-delay:0.45s;"></span>
+            <span class="sparkle bg-brand" style="left:86%; animation-delay:0.2s;"></span>
+
+            <div class="check-3d w-16 h-16 rounded-full bg-brand text-white text-3xl flex items-center justify-center mx-auto mb-3 shadow-lg">✓</div>
+            <h2 class="font-display text-3xl text-ink mb-1">Order Confirmed</h2>
+            <p id="success-order-id" class="text-xs font-bold text-brand mb-3"></p>
+            <p class="text-sm font-medium text-muted mb-5">Thank you for shopping with Kidcolors. We'll confirm your order on WhatsApp shortly.</p>
+            <div class="flex flex-col gap-2.5">
+                <a id="success-wa-btn" href="https://wa.me/923110525587" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3 rounded-full shadow transition">
+                    Confirm on WhatsApp
+                </a>
+                <button type="button" onclick="finishOrder()" class="bg-brand hover:bg-brand-dark text-white font-display text-lg px-10 py-3 rounded-full shadow-md transition cursor-pointer">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] hidden">
+        <div class="bg-ink text-white px-6 py-3 rounded-full shadow-xl text-sm font-semibold whitespace-nowrap">
+            <span id="toast-msg"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
